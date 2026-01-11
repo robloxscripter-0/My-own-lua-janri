@@ -1,15 +1,17 @@
--- Steal a Brainrot Loading Screen (Stuck at 99%)
+-- Steal a Brainrot Loading Screen
+-- Stuck at 99% but bar MOVES
 -- LocalScript
 
 local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
 local player = Players.LocalPlayer
 
 -- SETTINGS
-local STEP_TIME = 0.15 -- normal loading speed
+local STEP_TIME = 0.15 -- normal speed
 
 -- ScreenGui
 local gui = Instance.new("ScreenGui")
-gui.Name = "BrainrotStuckLoading"
+gui.Name = "BrainrotMoving99"
 gui.IgnoreGuiInset = true
 gui.ResetOnSpawn = false
 gui.Parent = player:WaitForChild("PlayerGui")
@@ -54,7 +56,7 @@ barBG.Parent = bg
 barBG.UICorner = Instance.new("UICorner", barBG)
 barBG.UICorner.CornerRadius = UDim.new(0, 25)
 
--- Loading bar fill
+-- Bar fill
 local barFill = Instance.new("Frame")
 barFill.Size = UDim2.new(0, 0, 1, 0)
 barFill.BackgroundColor3 = Color3.fromRGB(255, 80, 80)
@@ -83,9 +85,27 @@ for percent = 1, 99 do
 end
 
 -- STUCK AT 99%
-barFill.Size = UDim2.new(0.99, 0, 1, 0)
 percentText.Text = "Loading: 99%"
+barFill.Size = UDim2.new(0.99, 0, 1, 0)
 
+-- MOVING BAR LOOP (subtle motion)
+local tweenInfo = TweenInfo.new(
+	0.8,
+	Enum.EasingStyle.Sine,
+	Enum.EasingDirection.InOut,
+	-1,
+	true
+)
+
+local moveTween = TweenService:Create(
+	barFill,
+	tweenInfo,
+	{Size = UDim2.new(0.95, 0, 1, 0)}
+)
+
+moveTween:Play()
+
+-- Infinite wait
 while true do
 	task.wait(1)
 end
