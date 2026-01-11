@@ -1,5 +1,5 @@
 -- Steal a Brainrot Loading Screen
--- Stuck at 99% but bar MOVES
+-- 5 Minutes total, stuck at 99%, bar MOVES
 -- LocalScript
 
 local Players = game:GetService("Players")
@@ -7,11 +7,13 @@ local TweenService = game:GetService("TweenService")
 local player = Players.LocalPlayer
 
 -- SETTINGS
-local STEP_TIME = 0.15 -- normal speed
+local TOTAL_TIME = 300 -- 5 minutes
+local MAX_PERCENT = 99
+local STEP_TIME = TOTAL_TIME / MAX_PERCENT -- ~3.03 seconds per %
 
 -- ScreenGui
 local gui = Instance.new("ScreenGui")
-gui.Name = "BrainrotMoving99"
+gui.Name = "Brainrot5MinLoading"
 gui.IgnoreGuiInset = true
 gui.ResetOnSpawn = false
 gui.Parent = player:WaitForChild("PlayerGui")
@@ -34,7 +36,7 @@ title.Font = Enum.Font.GothamBlack
 title.TextScaled = true
 title.Parent = bg
 
--- Please wait
+-- Please wait text
 local waitText = Instance.new("TextLabel")
 waitText.Size = UDim2.new(1, 0, 0.1, 0)
 waitText.Position = UDim2.new(0, 0, 0.42, 0)
@@ -56,7 +58,7 @@ barBG.Parent = bg
 barBG.UICorner = Instance.new("UICorner", barBG)
 barBG.UICorner.CornerRadius = UDim.new(0, 25)
 
--- Bar fill
+-- Loading bar fill
 local barFill = Instance.new("Frame")
 barFill.Size = UDim2.new(0, 0, 1, 0)
 barFill.BackgroundColor3 = Color3.fromRGB(255, 80, 80)
@@ -77,8 +79,8 @@ percentText.Font = Enum.Font.GothamBold
 percentText.TextScaled = true
 percentText.Parent = bg
 
--- NORMAL LOADING (1% → 99%)
-for percent = 1, 99 do
+-- NORMAL LOADING (1% → 99% in 5 minutes)
+for percent = 1, MAX_PERCENT do
 	barFill.Size = UDim2.new(percent / 100, 0, 1, 0)
 	percentText.Text = "Loading: " .. percent .. "%"
 	task.wait(STEP_TIME)
@@ -88,7 +90,7 @@ end
 percentText.Text = "Loading: 99%"
 barFill.Size = UDim2.new(0.99, 0, 1, 0)
 
--- MOVING BAR LOOP (subtle motion)
+-- MOVING BAR ANIMATION
 local tweenInfo = TweenInfo.new(
 	0.8,
 	Enum.EasingStyle.Sine,
