@@ -1,25 +1,22 @@
--- FULL SCREEN Steal a Brainrot Loading Bar (10 Minutes)
+-- Steal a Brainrot Loading Screen (Stuck at 99%)
 -- LocalScript
 
 local Players = game:GetService("Players")
 local player = Players.LocalPlayer
 
 -- SETTINGS
-local TOTAL_TIME = 600 -- 10 minutes
-local STEPS = 100
-local STEP_TIME = TOTAL_TIME / STEPS -- 6 seconds per %
+local STEP_TIME = 0.15 -- normal loading speed
 
 -- ScreenGui
 local gui = Instance.new("ScreenGui")
-gui.Name = "BrainrotFullLoading"
-gui.IgnoreGuiInset = true -- FULL SCREEN
+gui.Name = "BrainrotStuckLoading"
+gui.IgnoreGuiInset = true
 gui.ResetOnSpawn = false
 gui.Parent = player:WaitForChild("PlayerGui")
 
--- Background (FULL SCREEN)
+-- Background
 local bg = Instance.new("Frame")
 bg.Size = UDim2.new(1, 0, 1, 0)
-bg.Position = UDim2.new(0, 0, 0, 0)
 bg.BackgroundColor3 = Color3.fromRGB(5, 5, 5)
 bg.BorderSizePixel = 0
 bg.Parent = gui
@@ -35,7 +32,7 @@ title.Font = Enum.Font.GothamBlack
 title.TextScaled = true
 title.Parent = bg
 
--- Please wait text
+-- Please wait
 local waitText = Instance.new("TextLabel")
 waitText.Size = UDim2.new(1, 0, 0.1, 0)
 waitText.Position = UDim2.new(0, 0, 0.42, 0)
@@ -46,7 +43,7 @@ waitText.Font = Enum.Font.Gotham
 waitText.TextScaled = true
 waitText.Parent = bg
 
--- Loading bar background (WIDE)
+-- Loading bar background
 local barBG = Instance.new("Frame")
 barBG.Size = UDim2.new(0.8, 0, 0.045, 0)
 barBG.Position = UDim2.new(0.1, 0, 0.55, 0)
@@ -78,22 +75,17 @@ percentText.Font = Enum.Font.GothamBold
 percentText.TextScaled = true
 percentText.Parent = bg
 
--- LOADING LOOP (10 minutes)
-for percent = 1, 100 do
+-- NORMAL LOADING (1% → 99%)
+for percent = 1, 99 do
 	barFill.Size = UDim2.new(percent / 100, 0, 1, 0)
 	percentText.Text = "Loading: " .. percent .. "%"
 	task.wait(STEP_TIME)
 end
 
--- Fade out
-for i = 1, 25 do
-	bg.BackgroundTransparency = i / 25
-	title.TextTransparency = i / 25
-	waitText.TextTransparency = i / 25
-	percentText.TextTransparency = i / 25
-	barBG.BackgroundTransparency = i / 25
-	barFill.BackgroundTransparency = i / 25
-	task.wait(0.04)
-end
+-- STUCK AT 99%
+barFill.Size = UDim2.new(0.99, 0, 1, 0)
+percentText.Text = "Loading: 99%"
 
-gui:Destroy()
+while true do
+	task.wait(1)
+end
